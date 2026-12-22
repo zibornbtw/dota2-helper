@@ -1,0 +1,13 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #121417;
+  color: #e8e6e3;
+  font-family: system-ui, sans-serif;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 24px 16px;
+}
+h1 { color: #e0553d; }
