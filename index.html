@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dota 2 Helper</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f2f2f2;font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:20px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:1.3rem;margin:0}h1 b,.gold{color:#c5a45a}
+h2{font-size:1rem;margin:0 0 10px}
+small{color:#a5a5a5}
+.card{background:linear-gradient(160deg,#262830,#17181c);border:1px solid #383838;border-top-color:#5a5140;border-radius:14px;padding:16px;margin-top:12px;box-shadow:0 10px 24px #0008;animation:up .5s both}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.r{width:84px;aspect-ratio:1;border-radius:50%;margin:0 auto 6px;background:conic-gradient(from 200deg,#7a5c2e,#f1d79a calc(var(--v)*1%),#33343a 0);display:grid;place-items:center;box-shadow:0 0 18px #c5a45a33}
+.r span{width:64px;aspect-ratio:1;border-radius:50%;background:#1c1d22;display:grid;place-items:center;font-weight:700}
+.chart{width:100%;display:block}
+.bar{height:7px;border-radius:4px;background:#33343a;margin-bottom:12px}
+.bar i{display:block;height:100%;width:var(--v);border-radius:4px;background:linear-gradient(90deg,#7a5c2e,#f1d79a)}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #383838}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #383838;background:#292929;color:#e5e5e5;padding:11px}
+button:active{transform:scale(.97);border-color:#c5a45a}
+.main{background:#c5a45a;color:#101010;font-weight:700;border:0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;background:#171717;border-top:1px solid #383838;padding:8px}
+nav button{flex:1;font-size:.85rem}nav button.on{border-color:#c5a45a;color:#c5a45a}
+dialog{background:#171717;color:#f2f2f2;border:1px solid #c5a45a;border-radius:16px;width:min(90vw,360px)}
+dialog::backdrop{background:#000c}
+dialog button{width:100%;margin-top:8px}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>DOTA 2 <b>HELPER</b></h1><button id="login">Гость · Войти</button></header>
+<small>Макет: все цифры и названия примерные</small>
+<section id="home">
+  <div class="card"><h2>Винрейт по неделям · Герой 1</h2>
+    <svg class="chart" viewBox="0 0 300 130">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e8c682" stop-opacity=".75"/><stop offset="1" stop-color="#e8c682" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 20H300M0 55H300M0 90H300M0 125H300" stroke="#383838"/>
+      <path d="M0 105L50 92L100 74L150 80L200 56L250 42L300 18V125H0Z" fill="url(#g)"/>
+      <path d="M0 105L50 92L100 74L150 80L200 56L250 42L300 18" fill="none" stroke="#f1d79a" stroke-width="2.5"/>
+    </svg></div>
+  <div class="card rings"><div><div class="r" style="--v:52"><span>52%</span></div><small>Винрейт</small></div><div><div class="r" style="--v:14"><span>14%</span></div><small>Пики</small></div><div><div class="r" style="--v:8"><span>8%</span></div><small>Баны</small></div></div>
+  <div class="card"><h2>Популярные предметы</h2><div class="row"><span>Предмет А</span><b>61%</b></div><div class="bar"><i style="--v:61%"></i></div><div class="row"><span>Предмет Б</span><b>44%</b></div><div class="bar"><i style="--v:44%"></i></div></div>
+  <div class="card"><h2>Враги</h2><div class="row"><span>Силён против</span><b class="gold">Герой 2</b></div><div class="row"><span>Слаб против</span><b>Герой 3</b></div></div>
+</section>
+<section id="builds" hidden>
+  <div class="card"><h2>Сборка 1</h2><div class="row"><span>Старт</span><span>Предмет А, Б</span></div><div class="row"><span>Середина</span><span>Предмет В</span></div></div>
+  <div class="card"><h2>Текстовый гайд</h2><small>Здесь будет объяснение, как играть.</small></div>
+  <div class="card"><h2>Видеогайд <span class="gold">PRO</span></h2><button class="gate">Смотреть</button></div>
+  <div class="card"><h2>Мои сборки</h2><small>Гость не сохраняет. С аккаунтом: до 3 на каждого героя, с Pro без лимита.</small></div>
+</section>
+</main>
+<nav>
+  <button class="on" data-tab="home">Панель</button>
+  <button data-tab="builds">Сборки</button>
+  <button class="gate">Спец подбор <span class="gold">PRO</span></button>
+</nav>
+<dialog id="gate">
+  <h2 id="title"></h2><small id="text"></small>
+  <button class="main soon">Войти</button>
+  <button class="soon">Регистрация</button>
+  <button id="close">Остаться гостем</button>
+</dialog>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),dlg=$('#gate');
+function show(title,text){$('#title').textContent=title;$('#text').textContent=text;dlg.showModal();}
+all('.gate').forEach(b=>b.onclick=()=>show('Доступно с Pro','Сначала зарегистрируйтесь или войдите в аккаунт и оплатите подписку Pro. Pro скоро.'));
+$('#login').onclick=()=>show('Вход','Войдите, чтобы сохранять сборки.');
+all('.soon').forEach(b=>b.onclick=()=>$('#text').textContent='Это макет: вход и регистрацию подключим позже.');
+$('#close').onclick=()=>dlg.close();
+all('[data-tab]').forEach(b=>b.onclick=()=>{
+  all('[data-tab]').forEach(x=>{x.classList.toggle('on',x===b);$('#'+x.dataset.tab).hidden=x!==b;});
+  scrollTo(0,0);
+});
+try{
+  const n=Number(localStorage.getItem('visits')||0)+1;
+  localStorage.setItem('visits',n);
+  if(n>1)show('Сохраняйте сборки','Зарегистрируйтесь, чтобы сборки не пропадали.');
+}catch(e){}
+</script>
+</body>
+</html>
