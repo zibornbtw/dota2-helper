@@ -62,7 +62,10 @@ dialog button{width:100%;margin-top:8px}
   <button class="gate">Спец подбор <span class="gold">PRO</span></button>
 </nav>
 <dialog id="gate">
-  <h2 id="title"></h2><small id="text"></small>
+  <h2 id="title"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#101010">
+<script>navigator.serviceWorker?.register('sw.js');</script></h2><small id="text"></small>
   <button class="main soon">Войти</button>
   <button class="soon">Регистрация</button>
   <button id="close">Остаться гостем</button>
